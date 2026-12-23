@@ -1,0 +1,13 @@
+# nmap (Rappel / Aide-mémoire)
+
+## Rôle
+Scanner réseau pour la découverte d'hôtes, l'identification des ports ouverts, la détection de versions de services et l'énumération via scripts (`NSE`).
+
+## Place dans le workflow HTB
+Intervient après la collecte passive et la résolution DNS/IP, sur les cibles et périmètres autorisés du labo, pour cartographier les services actifs avant l'énumération détaillée.
+
+## Commandes de référence
+- **Scan complet des ports TCP avec scripts par défaut et détection de versions :**
+  `nmap -sC -sV -p- <IP_CIBLE> -oN nmap_initial.txt`
+- **Sauvegarder dans tous les formats (`-oA` : génère `.nmap`, `.xml` et `.gnmap`) :**
+  `nmap -sC -sV -p- <IP_CIBLE> -oA nmap_initial`

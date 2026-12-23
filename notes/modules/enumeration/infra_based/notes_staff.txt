@@ -1,0 +1,17 @@
+# Staff (OSINT sur le personnel & offres d'emploi)
+
+## Sources principales
+- **Réseaux professionnels** : LinkedIn, Xing (profils, rôles, historique, publications partagées).
+- **Offres d'emploi** : révèlent la stack attendue, les outils internes et les pistes d'énumération.
+- **Dépôts publics / code** : GitHub (projets liés aux profils, conventions de nommage, fichiers exposés).
+
+## Ce qu'on peut déduire de la stack
+- **Langages** : orientés objet (Java, C#, C++) et scripting (Python, Ruby, PHP, Perl).
+- **Bases de données & ORM** : PostgreSQL, MySQL, SQL Server, Oracle ; SQLAlchemy, Hibernate, Entity Framework.
+- **Frameworks web & architecture** : Flask, Django, Spring, ASP.NET MVC, React, Svelte, AngularJS ; SOA/microservices, API REST.
+- **Outils & infra** : Git, SVN, Mercurial, Perforce, suite Atlassian (Confluence, Jira, Bitbucket), Docker, Kubernetes, Redis, Elastic, Kafka.
+
+## Pivots d'analyse & risques
+- **Recherches ciblées** : filtrer sur LinkedIn sans trop restreindre au départ ; cibler les profils dev + sécurité pour estimer les défenses en place.
+- **Recherche de mauvaises configurations** : croiser les frameworks repérés avec des guides/dépôts (ex. OWASP Top 10 pour Django) et leurs conventions de fichiers.
+- **Expositions dans le code/profils** : adresses e-mail personnelles, secrets ou tokens codés en dur (ex. JWT).

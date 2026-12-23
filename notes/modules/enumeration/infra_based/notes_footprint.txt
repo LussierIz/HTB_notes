@@ -1,0 +1,52 @@
+# Énumération (Enumeration)
+
+## Définition
+Processus actif visant à collecter des informations détaillées sur les services, versions, utilisateurs, partages, configurations et ressources d'une cible autorisée afin d'identifier la surface d'attaque et les vecteurs d'exploitation.
+
+## Objectifs clés
+- Confirmer les services actifs et leurs versions exactes (bannières, comportements).
+- Découvrir des ressources internes : utilisateurs, partages SMB/NFS, répertoires web, DNS.
+- Repérer les mauvaises configurations, accès anonymes ou versions vulnérables.
+
+## Lien avec la méthodologie
+Reconnaissance -> Découverte des ports/services -> Énumération détaillée -> Analyse / Exploitation
+
+## Nuance importante
+L'énumération ne consiste pas à exploiter immédiatement ni à deviner des failles, mais à collecter des données précises sur chaque service ou ressource exposée afin d'identifier les pistes d'attaque pertinentes avant la phase d'exploitation.
+
+## Les principes de base
+1. There is more than meets the eye. Consider all points of view.
+2. Distinguish between what we see and what we do not see.
+3. There are always ways to gain more information. Understand the target.
+
+## Exemple de Layers
+
+### Layer 1 : Internet Presence
+- **Description :** Identification of internet presence and externally accessible infrastructure.
+- **Éléments :** Domains, Subdomains, vHosts, ASN, Netblocks, IP Addresses, Cloud Instances, Security Measures.
+- **Goal :** The goal of this layer is to identify all possible target systems and interfaces that can be tested.
+
+### Layer 2 : Gateway
+- **Description :** Identify the possible security measures to protect the company's external and internal infrastructure.
+- **Éléments :** Firewalls, DMZ, IPS/IDS, EDR, Proxies, NAC, Network Segmentation, VPN, Cloudflare.
+- **Goal :** The goal is to understand what we are dealing with and what we have to watch out for.
+
+### Layer 3 : Accessible Services
+- **Description :** Identify accessible interfaces and services that are hosted externally or internally.
+- **Éléments :** Service Type, Functionality, Configuration, Port, Version, Interface.
+- **Goal :** This layer aims to understand the reason and functionality of the target system and gain the necessary knowledge to communicate with it and exploit it for our purposes effectively.
+
+### Layer 4 : Processes
+- **Description :** Identify the internal processes, sources, and destinations associated with the services.
+- **Éléments :** PID, Processed Data, Tasks, Source, Destination.
+- **Goal :** The goal here is to understand these factors and identify the dependencies between them.
+
+### Layer 5 : Privileges
+- **Description :** Identification of the internal permissions and privileges to the accessible services.
+- **Éléments :** Groups, Users, Permissions, Restrictions, Environment.
+- **Goal :** It is crucial to identify these and understand what is and is not possible with these privileges.
+
+### Layer 6 : OS Setup
+- **Description :** Identification of the internal components and systems setup.
+- **Éléments :** OS Type, Patch Level, Network config, OS Environment, Configuration files, sensitive private files.
+- **Goal :** The goal here is to see how the administrators manage the systems and what sensitive internal information we can glean from them.

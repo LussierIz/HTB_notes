@@ -1,0 +1,12 @@
+# Shodan
+
+## Rôle
+Moteur de recherche d'appareils et serveurs connectés à Internet ; permet de consulter l'exposition connue d'une IP (ports ouverts, bannières de services, logiciels et certificats) sans scanner directement la cible.
+
+## Limites et points d'attention
+- Données indexées / historiques (pas du temps réel).
+- Interroge par adresse IP : si plusieurs sous-domaines partagent la même IP, les résultats concernent cette IP.
+
+## Commandes utiles
+- **Consulter une liste d'IPs depuis un fichier :**
+  `for ip in $(cat addresses.txt); do shodan host "$ip"; done`

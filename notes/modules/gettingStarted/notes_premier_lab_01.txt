@@ -1,0 +1,13 @@
+C'est le premier labo dans getting started
+C'est supposé être sur les port et de trouver des failles
+au niveau des ports en utilisant nmap, alors je devrais
+déjà être familier
+
+premier scan découvert que le port SSH et HTTP sont
+ouvert
+
+utiliser nc pour écouter les ports -> rien donner
+
+troisième scan avec -sV pour avoir les services infos
+
+fini trouver le type de server = apache 2.4.18

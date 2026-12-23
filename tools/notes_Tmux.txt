@@ -1,0 +1,72 @@
+====================================================================
+
+MÉMO : RACCOURCIS TMUX PERSONNALISÉS
+
+====================================================================
+
+
+
+1. PRÉFIXE ET GESTION DES SESSIONS
+
+--------------------------------------------------------------------
+
+Préfixe personnalisé : Ctrl + a  (remplace le Ctrl + b par défaut)
+
+Note : Appuyez sur Ctrl + a, relâchez les deux touches, puis appuyez
+
+       sur la touche suivante.
+
+- Ctrl + a puis d          : Détacher la session (la laisse tourner en arrière-plan)
+
+- Ctrl + a puis Ctrl + a   : Envoyer un vrai Ctrl + a au terminal (début de ligne)
+
+- tmux new -s <nom>        : Créer une nouvelle session nommée
+
+- tmux ls                  : Lister les sessions actives
+
+- tmux attach -t <nom>     : Revenir dans une session existante
+
+
+2. DIVISION D'ÉCRAN (PANNEAUX / SPLITS)
+
+--------------------------------------------------------------------
+
+- Ctrl + a puis +          : Diviser côte à côte (gauche / droite)
+
+- Ctrl + a puis _          : Diviser haut / bas
+
+- Alt + Flèches            : Changer de panneau actif (sans préfixe)
+
+- Ctrl + a puis o          : Passer au panneau suivant
+
+- Ctrl + a puis z          : Zoomer / dézoomer le panneau actif (plein écran)
+
+- Ctrl + a puis x          : Fermer le panneau actif (confirmer avec y)
+
+- Ctrl + a puis Espace     : Changer la disposition des panneaux
+
+
+3. FENÊTRES (ONGLETS TMUX)
+
+--------------------------------------------------------------------
+
+- Ctrl + a puis c          : Créer une nouvelle fenêtre
+
+- Ctrl + a puis n          : Aller à la fenêtre suivante
+
+- Ctrl + a puis p          : Aller à la fenêtre précédente
+
+- Ctrl + a puis 1..9       : Aller directement à la fenêtre numéro X
+
+- Ctrl + a puis ,          : Renommer la fenêtre active
+
+- Ctrl + a puis &          : Fermer la fenêtre active (confirmer avec y)
+
+
+4. RECHARGER LA CONFIGURATION
+
+--------------------------------------------------------------------
+
+- tmux source-file ~/.tmux.conf : Appliquer les modifications sans fermer tmux
+
+====================================================================

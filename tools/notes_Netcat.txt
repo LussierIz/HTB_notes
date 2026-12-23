@@ -1,0 +1,74 @@
+================================================================================
+NETCAT (nc)
+================================================================================
+
+
+1. QU'EST-CE QUE NETCAT ?
+----------------------
+
+Netcat (souvent abrégé `nc`) est un utilitaire en ligne de commande qui lit et
+écrit des données sur des connexions réseau via les protocoles TCP ou UDP.
+On l'appelle souvent le « couteau suisse du réseau » car il permet de tester,
+déboguer et transférer des flux bruts simplement depuis un terminal.
+
+
+2. FONCTIONNEMENT DE BASE
+------------------------
+
+Netcat peut agir de deux façons :
+
+- En mode CLIENT : il se connecte à une adresse IP (ou un nom d'hôte) et un port.
+
+- En mode SERVEUR (écoute) : il ouvre un port local et attend une connexion entrante.
+
+
+3. OPTIONS COURANTES
+-------------------
+
+- `-l` : Mode écoute (listen), pour attendre une connexion entrante.
+
+- `-p` : Port (souvent utilisé avec `-l` selon les versions de netcat).
+
+- `-u` : Utiliser le protocole UDP au lieu de TCP (TCP par défaut).
+
+- `-v` : Mode verbeux (affiche plus de détails sur la connexion).
+
+- `-z` : Mode scan (vérifie si un port est ouvert sans envoyer de données).
+
+- `-w <sec>` : Délai d'expiration (timeout) en secondes.
+
+
+4. EXEMPLES D'UTILISATION COURANTS
+----------------------------------
+
+a) Tester si un port TCP est ouvert (scan simple) :
+   nc -zv 192.168.1.10 80
+   nc -zv exemple.com 22 80 443
+
+b) Chat / échange de texte rapide entre deux machines :
+   Machine A (écoute sur le port 4444) : nc -lvnp 4444
+   Machine B (connexion)                : nc <IP_MACHINE_A> 4444
+   (Tout ce qui est tapé d'un côté apparaît de l'autre.)
+
+c) Envoyer un fichier texte :
+   Récepteur : nc -lvnp 4444 > fichier_recu.txt
+   Émetteur  : nc <IP_RECEPTEUR> 4444 < fichier_a_envoyer.txt
+
+d) Tester un service texte (ex. bannière HTTP ou SMTP) :
+   printf "HEAD / HTTP/1.0\r\n\r\n" | nc exemple.com 80
+
+
+5. NOTES ET VARIANTES
+---------------------
+
+- Il existe plusieurs implémentations (netcat traditionnel, OpenBSD `nc`,
+  `ncat` de Nmap), et certaines options varient légèrement selon le système
+  (Linux, macOS, BSD).
+
+- Par défaut, netcat ne chiffre pas le trafic : à éviter pour des données
+  sensibles sur un réseau non sécurisé.
+
+- Usage légitime : diagnostic réseau, vérification de pare-feu, tests de
+  connectivité et administration système.
+
+================================================================================

@@ -1,0 +1,15 @@
+# dnsx
+
+## Rôle
+Résoudre rapidement une liste de sous-domaines et interroger les enregistrements DNS (`A`, `CNAME`, `MX`, `TXT`, `NS`).
+
+## Avantage
+Beaucoup plus rapide qu'une boucle `for` séquentielle avec `host` ou `dig`, avec contrôle des threads (`-t`), du débit (`-rl`), des tentatives (`-retry`), du délai (`-timeout`) et filtrage wildcard (`-auto-wildcard`).
+
+## Commandes utiles
+- **Extraire les IPv4 uniques dans `addresses.txt` :**
+  `dnsx -l subdomainlist -a -resp-only -silent | sort -u > addresses.txt`
+- **Garder le lien sous-domaine + IP :**
+  `dnsx -l subdomainlist -a -resp -silent > sub_ips.txt`
+- **Avec limite de débit (si le résolveur DNS sature) :**
+  `dnsx -l subdomainlist -a -resp-only -t 20 -rl 50 -silent | sort -u > addresses.txt`

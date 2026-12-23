@@ -1,0 +1,52 @@
+# FTP & TFTP (Énumération)
+
+## Principes & canaux
+- **Protocole :** Couche application TCP/IP (en clair par défaut, reniflables ; parfois avec accès anonyme).
+- **Canaux :**
+  - Contrôle : **TCP 21** (commandes + codes de statut, ex. `220` bannière, `230` login OK).
+  - Données : **TCP 20** (transfert de fichiers, reprise possible après coupure).
+- **Modes :**
+  - **Actif** : le client indique le port d'écoute au serveur (souvent bloqué par le pare-feu client).
+  - **Passif (`PASV`)** : le serveur annonce un port et le client initie la connexion de données.
+
+## TFTP (Trivial File Transfer Protocol)
+- **Transport :** **UDP** (sans authentification, pas de listing de répertoire, repose sur les permissions OS des fichiers).
+- **Commandes clés :** `connect`, `get`, `put`, `status`, `verbose`, `quit`.
+
+## Serveur vsFTPd (Linux)
+- **Config :** `/etc/vsftpd.conf` (`cat /etc/vsftpd.conf | grep -v "#"`)
+- **Utilisateurs refusés :** `/etc/ftpusers`
+- **Paramètres sensibles / à surveiller :**
+  - Accès anonyme : `anonymous_enable=YES`, `anon_upload_enable=YES`, `anon_mkdir_write_enable=YES`, `no_anon_password=YES`, `anon_root=...`, `write_enable=YES` (`STOR`, `DELE`, `RNFR`, `RNTO`, `MKD`, `RMD`, `APPE`, `SITE`).
+  - Visibilité / sécurité : `hide_ids=YES` (masque UID/GID sous `ftp`), `ls_recurse_enable=YES`, `chroot_local_user=YES`, `ssl_enable=NO`.
+
+## Interaction & transferts
+- **Connexion anonyme :**
+  `ftp 10.129.14.136` (utilisateur `anonymous`)
+- **Dans le prompt `ftp>` :**
+  - `status`
+  - `debug` / `trace`
+  - `ls` / `ls -R`
+  - `get "Important Notes.txt"`
+  - `put testupload.txt`
+- **Miroir complet (attention au bruit/alertes) :**
+  `wget -m --no-passive ftp://anonymous:anonymous@10.129.14.136`
+- **Interaction brute / bannière :**
+  `nc -nv 10.129.14.136 21`
+  `telnet 10.129.14.136 21`
+- **FTPS / STARTTLS (inspection certificat SSL) :**
+  `openssl s_client -connect 10.129.14.136:21 -starttls ftp`
+
+## Footprinting avec Nmap & NSE
+- **Mise à jour base NSE :**
+  `sudo nmap --script-updatedb`
+- **Lister les scripts FTP :**
+  `find / -type f -name ftp* 2>/dev/null | grep scripts`
+  (ex. `ftp-anon.nse`, `ftp-syst.nse`, `ftp-brute.nse`, `ftp-bounce.nse`, `ftp-vsftpd-backdoor.nse`, `ftp-vuln-cve2010-4221.nse`)
+- **Scan ciblé + trace réseau :**
+  `sudo nmap -sV -p21 -sC -A 10.129.14.136`
+  `sudo nmap -sV -p21 -sC -A 10.129.14.136 --script-trace`
+
+## Impacts / pistes en labo
+- Fuite de documents internes, upload vers un webroot (LFI/reverse shell) ou exploitation des logs (RCE).
+- Le certificat TLS peut révéler hostname, organisation, localisation et adresse e-mail.

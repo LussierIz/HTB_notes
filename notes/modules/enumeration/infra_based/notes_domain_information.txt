@@ -1,0 +1,86 @@
+# Domain Information
+
+! Il y a une section sur les open source system dans HTB OSINT:Corporate Recon
+
+First step is to get some information as customers on the given site. 
+It helps to get some information while hidden. Exemple the main website.
+
+The first point of presence on the internet may be the SSL certificate.
+
+- **Certificat SSL (TLS) :** Fichier numérique installé sur un serveur web qui authentifie l'identité d'un site et chiffre les données échangées avec le navigateur (activant le HTTPS).
+
+Another one to find subdomains is `crt.sh`. It's for certificate transparency logs and uses RFC 6962.
+
+## crt.sh (Certificate Transparency)
+- **Type :** Recherche passive via les certificats TLS/SSL publics.
+- **Utilité :** Repérer rapidement des sous-domaines enregistrés sur des certificats.
+- **Limite :** Un certificat existant ne veut pas dire que le sous-domaine est actif ou accessible aujourd'hui ; toujours valider la résolution DNS et la réponse.
+
+### Exemple d'utilisation
+- `curl -s "https://crt.sh/?q=site.com&output=json" | jq -r '.[].name_value' | sort -u`
+- `curl -s https://crt.sh/\?q\=site.com\&output\=json | jq`
+
+## Sites complémentaires à crt.sh (Reconnaissance passive)
+
+- **SecurityTrails**
+  - *Rôle :* Historique DNS complet (`A`, `AAAA`, `MX`, `NS`, `TXT`) et découverte de sous-domaines.
+  - *Point fort :* Trouve des sous-domaines même sans certificat SSL et montre les anciennes IP (utile avant un CDN/WAF).
+
+- **Shodan**
+  - *Rôle :* Moteur de recherche d'appareils et serveurs connectés à Internet.
+  - *Point fort :* Affiche les ports ouverts, bannières de services, logiciels et certificats sur une IP sans avoir à scanner la cible soi-même.
+
+- **Censys**
+  - *Rôle :* Indexation des hôtes Internet et des certificats TLS/SSL.
+  - *Point fort :* Très efficace pour relier des certificats aux adresses IP et services actifs correspondants.
+
+- **DNSDumpster**
+  - *Rôle :* Cartographie DNS passive d'un domaine.
+  - *Point fort :* Donne une vue d'ensemble rapide des sous-domaines, serveurs DNS (`NS`), serveurs mail (`MX`) et blocs réseau.
+
+- **Merklemap**
+  - *Rôle :* Recherche dans les journaux de Certificate Transparency.
+  - *Point fort :* Alternative rapide quand `crt.sh` est lent ou renvoie une erreur (`502`/`503`).
+
+- **AlienVault OTX / HackerTarget**
+  - *Rôle :* Bases de renseignements OSINT et DNS passif.
+  - *Point fort :* Permettent de croiser rapidement des sous-domaines et des enregistrements DNS publics.
+
+## dnsx (Résolution DNS rapide)
+- **Rôle :** Résoudre rapidement une liste de sous-domaines et interroger les enregistrements DNS (`A`, `CNAME`, `MX`, `TXT`, `NS`).
+- **Avantage :** Beaucoup plus rapide qu'une boucle `for` séquentielle avec `host` ou `dig`, avec contrôle des threads (`-t`) et du débit (`-rl`).
+
+### Commandes utiles
+- **Extraire les IPv4 uniques dans `addresses.txt` :**
+  `dnsx -l subdomainlist -a -resp-only -silent | sort -u > addresses.txt`
+
+- **Garder le lien sous-domaine + IP :**
+  `dnsx -l subdomainlist -a -resp -silent > sub_ips.txt`
+
+- **Avec limite de débit (si le résolveur DNS sature) :**
+  `dnsx -l subdomainlist -a -resp-only -t 20 -rl 50 -silent | sort -u > addresses.txt`
+
+## dig (Interrogation DNS)
+- **Rôle :** Interroger un serveur DNS sur un domaine précis (`dig any inlanefreight.com` demande tous les types d'enregistrements disponibles).
+- **Limites de `ANY` :** Souvent incomplet ou limité par les résolveurs modernes (RFC 8482) et ne liste pas les sous-domaines.
+
+### Commandes utiles
+- **Demander tous les enregistrements disponibles :**
+  `dig any inlanefreight.com`
+
+- **Interroger un type précis proprement (`A`, `MX`, `NS`, `TXT`) :**
+  `dig inlanefreight.com A +short`
+  `dig inlanefreight.com MX +short`
+  `dig inlanefreight.com NS +short`
+  `dig inlanefreight.com TXT +short`
+
+## Récapitulation
+
+1. **Collecte passive de sous-domaines :**
+   `curl -s "https://crt.sh/?q=%25.inlanefreight.com&output=json" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u > subdomainlist`
+
+2. **Résolution DNS et extraction des IP actives (`dnsx`) :**
+   `dnsx -l subdomainlist -a -resp-only -silent | sort -u > addresses.txt`
+
+3. **Consultation passive de l'exposition connue (`shodan` / `censys`) :**
+   `for ip in $(cat addresses.txt); do shodan host "$ip"; done`

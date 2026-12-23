@@ -1,0 +1,16 @@
+# dig
+
+## Rôle
+Interroger un serveur DNS sur un domaine précis pour récupérer ses enregistrements DNS (`A`, `AAAA`, `MX`, `NS`, `TXT`, `SOA`, `CNAME`).
+
+## Limites de `ANY`
+`dig any inlanefreight.com` demande tous les types d'enregistrements disponibles, mais la réponse est souvent incomplète ou limitée par les résolveurs modernes (RFC 8482) et ne liste pas les sous-domaines.
+
+## Commandes utiles
+- **Demander tous les enregistrements disponibles :**
+  `dig any inlanefreight.com`
+- **Interroger un type précis proprement (`+short`) :**
+  `dig inlanefreight.com A +short`
+  `dig inlanefreight.com MX +short`
+  `dig inlanefreight.com NS +short`
+  `dig inlanefreight.com TXT +short`

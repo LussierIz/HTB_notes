@@ -1,0 +1,16 @@
+# host
+
+## Rôle
+Utilitaire en ligne de commande pour effectuer des requêtes DNS simples et rapides (résolution de noms d'hôtes vers adresses IP, consultation d'enregistrements DNS).
+
+## Limites et points d'attention
+- Exécution séquentielle dans une boucle `for` : lent sur de grandes listes de sous-domaines (préférer `dnsx` ou `xargs -P` pour la rapidité).
+- Les enregistrements `CNAME` pointant vers un domaine externe peuvent être filtrés si on applique un `grep` trop restrictif sur le domaine cible.
+
+## Commandes utiles
+- **Afficher le nom d'hôte et son adresse IPv4 pour chaque sous-domaine :**
+  `for i in $(cat subdomainlist); do host $i | grep "has address" | grep inlanefreight.com | cut -d" " -f1,4; done`
+- **Extraire uniquement les adresses IPv4 dans un fichier :**
+  `for i in $(cat subdomainlist); do host $i | grep "has address" | grep inlanefreight.com | cut -d" " -f4 >> ip-addresses.txt; done`
+- **Version parallélisée et dédoublonnée vers `addresses.txt` :**
+  `cat subdomainlist | xargs -n 1 -P 20 host | awk '/has address/ {print $4}' | sort -u > addresses.txt`

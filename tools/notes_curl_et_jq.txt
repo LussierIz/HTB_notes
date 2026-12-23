@@ -1,0 +1,13 @@
+# curl et jq (avec crt.sh)
+
+## Rôle
+- `curl` : récupérer des données depuis une URL ou API (ex. journaux de certificats `crt.sh` au format JSON).
+- `jq` : parser et filtrer proprement des sorties JSON dans le terminal.
+
+## Commandes utiles
+- **Extraire les noms de domaines uniques depuis `crt.sh` :**
+  `curl -s "https://crt.sh/?q=site.com&output=json" | jq -r '.[].name_value' | sort -u`
+- **Collecter les sous-domaines vers `subdomainlist` (`%25` = `%` encodé en URL, joker SQL) :**
+  `curl -s "https://crt.sh/?q=%25.inlanefreight.com&output=json" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u > subdomainlist`
+- **Inspecter le JSON brut formaté :**
+  `curl -s https://crt.sh/\?q\=site.com\&output\=json | jq`

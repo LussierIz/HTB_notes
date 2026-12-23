@@ -1,0 +1,22 @@
+# Cloud Resources (Énumération du stockage cloud)
+
+## Contexte
+- L'adoption du cloud (AWS, GCP, Azure) centralise la gestion, mais des erreurs de configuration côté administrateur peuvent exposer des ressources sans authentification :
+  - **AWS** : S3 buckets
+  - **Azure** : Blob Storage (`blob.core.windows.net`)
+  - **GCP** : Cloud Storage
+
+## Découverte via DNS / résolution d'IP
+- Les ressources cloud apparaissent parfois dans les résolutions DNS ou pointent vers des endpoints dédiés (ex. `s3-website-*.amazonaws.com`).
+- Exemple de filtrage rapide depuis une liste de sous-domaines :
+  `for i in $(cat subdomainlist);do host $i | grep "has address" | grep inlanefreight.com | cut -d" " -f1,4;done`
+
+## Recherche passive & OSINT
+- **Google Dorks** : cibler des mots-clés et domaines de stockage avec `intext:` et `inurl:` (ex. `amazonaws.com`, `blob.core.windows.net`) pour repérer des documents exposés (PDF, textes, présentations, code).
+- **Code source web** : vérifier les liens externes (images, JS, CSS, `dns-prefetch`, `preconnect`) qui révèlent des buckets ou conteneurs utilisés par l'application.
+- **domain.glass** : aperçu d'infrastructure, certificats/infos DNS et indicateurs de passerelle/sécurité (ex. statut Cloudflare pour la Layer 2).
+- **GrayHatWarfare** : recherche passive de stockage cloud (AWS, Azure, GCP) et filtrage par type de fichiers.
+
+## Variantes de recherche & impact
+- Tester aussi les **abréviations** de l'entreprise et croiser plusieurs termes/formats simultanément.
+- **Risque critique** : exposition de fichiers sensibles (documents internes ou clés SSH privées/publiques comme `id_rsa` / `id_rsa.pub`), permettant un accès non authentifié aux machines associées.
